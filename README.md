@@ -2,47 +2,24 @@
 
 ## 📌 Overview
 This project implements a multimodal deep learning approach that fuses **text data** and **medical images** for breast cancer classification. By combining both modalities, the model achieves better diagnostic accuracy than single-modality approaches.
+## Overview
+Benign vs malignant classification of BreakHis histology images
+using EfficientNet-B4. Learning project, not for medical use.
 
-## 🗂️ Project Structure
-```
-├── app.py               # Main application / Gradio UI
-├── dataset.py           # Dataset loading and preprocessing
-├── model.py             # Multimodal fusion model architecture
-├── train.py             # Model training script
-├── setup_and_run.py     # Setup and execution helper
-├── requirements.txt     # Python dependencies
-└── best_model.pth       # Saved best model weights
-```
+## How to run
+python train_image_only.py  (GPU recommended)
 
-## 🧠 Model Architecture
-- **Text Branch:** Processes clinical/pathology text using Transformers
-- **Image Branch:** Processes breast cancer images using CNN
-- **Fusion Layer:** Combines both modalities for final classification
-- **Output:** Breast cancer binary classification
+## Correction
+An earlier version reported 100% accuracy. Its text input was
+generated from the labels (data leakage), so that result was invalid.
+The older multimodal files are kept only for reference.
 
-## 📦 Installation
-```bash
-git clone https://github.com/Manya1892005/Multimodal-Fusion-Of-Text-Image-Classification-for-Breast-Cancer.git
-cd Multimodal-Fusion-Of-Text-Image-Classification-for-Breast-Cancer
-pip install -r requirements.txt
-```
-
-## 🚀 How to Run
-```bash
-python train.py
-python app.py
-```
-
-## 📊 Results
-
-| Metric    | Score  |
-|-----------|--------|
-| Accuracy  | 100%   |
-| F1 Score  | 1.0000 |
-| ROC-AUC   | 1.0000 |
-| Val Acc   | 100%   |
-
-> Training completed in 3 epochs with final Train Acc: 0.995, Loss: 0.010
+## Results
+Patient-wise split (57 train / 11 val / 13 test patients), image-only.
+Test set: 1,288 images.
+Accuracy 79.4% | Malignant recall 83.6% | Benign recall 70.8%
+F1 (malignant) 0.845 | ROC-AUC 0.870
+Limitation: few test patients; one split only.
 
 ## 🛠️ Technologies Used
 - Python
